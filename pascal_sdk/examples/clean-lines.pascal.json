@@ -1,0 +1,46 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "clean-lines",
+  "name": "Clean lines",
+  "category": "General",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Trim input and remove duplicate lines.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "event.subscribe",
+    "tool.register"
+  ],
+  "tools": [
+    {
+      "id": "clean",
+      "name": "Remove duplicates",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "unique"
+        }
+      ]
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {
+    "enable": "Ready to clean lines.",
+    "execute": "Cleaned a document."
+  },
+  "panels": [],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Trim input and remove duplicate lines.",
+  "changelog": "Initial SDK v1 release."
+}

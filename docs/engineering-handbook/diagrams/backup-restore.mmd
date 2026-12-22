@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    User->>Operations: Request ops.backup
+    Operations->>Snapshot: Take a consistent copy
+    Snapshot->>User: Preview a selected file
+    User->>Snapshot: Confirm restore
+    Snapshot->>User: Return the target profile

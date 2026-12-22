@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    User->>Controller: Select machine.sample through remote.run
+    Controller->>Ledger: Persist dispatch evidence
+    Worker->>Controller: Poll over authenticated TLS
+    Worker->>Ledger: Check local rights and receipt
+    Worker->>Controller: Deliver status and outcome

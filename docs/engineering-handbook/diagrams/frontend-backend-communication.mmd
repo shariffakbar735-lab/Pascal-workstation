@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    View->>Client: Call api with operation and data
+    Client->>Server: POST /api
+    Server->>Desktop: Validate host, origin and token
+    Desktop->>View: Handle structured result

@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    User->>Preferences: Choose Modern Workstation
+    Preferences->>Desktop: Send prefs
+    Desktop->>Profile: Validate and save
+    Profile->>Page: Apply returned preferences
+    Page->>Layout: Toggle modern class

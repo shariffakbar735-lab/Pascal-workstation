@@ -1,0 +1,47 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "document-stats",
+  "name": "Document statistics",
+  "category": "Interface",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Count lines of a text document.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "tool.register",
+    "ui.contribute"
+  ],
+  "tools": [
+    {
+      "id": "lines",
+      "name": "Count lines",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "lines"
+        }
+      ]
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [
+    {
+      "name": "Line count",
+      "text": "Count lines without opening a file.",
+      "tool": "lines",
+      "workspace": "Extensions"
+    }
+  ],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Count lines of a text document.",
+  "changelog": "Initial SDK v1 release."
+}

@@ -1,0 +1,22 @@
+.px-grid{display:grid;grid-template-columns:minmax(232px,32%) minmax(0,1fr);gap:10px;align-items:start}
+.px-grid>*{min-width:0}
+.px-list{max-height:54vh;overflow:auto;background:var(--paper);border:1px solid var(--edge)}
+.px-list button{display:block;text-align:left;width:100%;padding:7px 8px;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;height:auto;white-space:normal;overflow-wrap:anywhere}
+.px-list button small{display:block;margin-top:3px;color:var(--muted)}
+.px-list button[aria-pressed=true]{background:var(--navy);color:white}
+.px-list button[aria-pressed=true] small{color:inherit}
+.px-list button:hover{background:var(--wash);color:var(--ink)}
+.px-main{overflow-wrap:anywhere}
+.px-main .field{margin-bottom:8px}
+.px-main .actions{margin:8px 0}
+.px-main details{border-top:1px solid var(--line);padding:7px 0}
+.px-main summary{cursor:pointer;color:var(--navy);font-weight:bold}
+.px-main pre,.px-main textarea{font:13px/1.45 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.px-main pre{background:var(--paper);border:1px solid var(--line);padding:8px;max-height:360px;overflow:auto}
+.px-main .px-grant{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--line)}
+.px-main .px-grant input{width:auto}
+.px-main [role=status]{background:var(--wash);padding:7px 9px;margin:6px 0}
+.px-main [role=status]:empty{display:none}
+.px-main dt{font-weight:bold;color:var(--navy)}
+.px-main dd{margin:2px 0 8px}
+@media(max-width:920px){.px-grid{grid-template-columns:1fr}.px-list{max-height:220px}}

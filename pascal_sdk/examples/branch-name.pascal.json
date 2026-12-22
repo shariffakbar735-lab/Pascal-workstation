@@ -1,0 +1,63 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "branch-name",
+  "name": "Branch name",
+  "category": "Automation",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Create a feature branch name from Studio input. The hourly timer is optional.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "tool.register",
+    "workflow.register"
+  ],
+  "tools": [
+    {
+      "id": "branch",
+      "name": "Make branch name",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "slug"
+        },
+        {
+          "op": "prefix",
+          "value": "feature/"
+        }
+      ],
+      "node": {
+        "input": {
+          "text": "string"
+        },
+        "output": "string",
+        "execution": "local",
+        "retry": "manual",
+        "idempotent": true,
+        "compatibility": 1,
+        "permissions": [
+          "tool.register",
+          "workflow.register"
+        ]
+      }
+    }
+  ],
+  "agents": [],
+  "triggers": [
+    {
+      "name": "Hourly",
+      "seconds": 3600
+    }
+  ],
+  "events": {},
+  "panels": [],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Create a feature branch name from Studio input. The hourly timer is optional.",
+  "changelog": "Initial SDK v1 release."
+}

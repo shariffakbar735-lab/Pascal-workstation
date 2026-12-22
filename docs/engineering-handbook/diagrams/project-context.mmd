@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    User->>Projects: Choose a recent project
+    Projects->>Desktop: Request project_switch
+    Desktop->>Store: Validate and log opening
+    Desktop->>Projects: Replace scope and return epoch

@@ -1,0 +1,8 @@
+sequenceDiagram
+    autonumber
+    User->>Collection: Register a local source
+    Collection->>Reader: Synchronize selected material
+    Reader->>Store: Publish a new document view
+    Store->>Retrieval: Rank allowed candidates
+    Retrieval->>Experiment: Supply selected evidence
+    Experiment->>User: Evaluate a model response

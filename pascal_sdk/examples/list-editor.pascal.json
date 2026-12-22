@@ -1,0 +1,52 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "list-editor",
+  "name": "List editor",
+  "category": "AI",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Grant the list tool in Agent Manager before assigning work.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "agent.register",
+    "tool.register"
+  ],
+  "tools": [
+    {
+      "id": "sort",
+      "name": "Sort unique lines",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "unique"
+        },
+        {
+          "op": "sort"
+        }
+      ],
+      "agent": true
+    }
+  ],
+  "agents": [
+    {
+      "name": "List editor",
+      "instructions": "Clean duplicate entries and sort the supplied lines.",
+      "tools": [
+        "sort"
+      ]
+    }
+  ],
+  "triggers": [],
+  "events": {},
+  "panels": [],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Grant the list tool in Agent Manager before assigning work.",
+  "changelog": "Initial SDK v1 release."
+}

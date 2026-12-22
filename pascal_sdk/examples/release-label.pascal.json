@@ -1,0 +1,47 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "release-label",
+  "name": "Release label",
+  "category": "General",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Turn a title into a configurable release label.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "storage.write",
+    "tool.register"
+  ],
+  "tools": [
+    {
+      "id": "label",
+      "name": "Make label",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "slug"
+        },
+        {
+          "op": "prefix",
+          "setting": "prefix"
+        }
+      ],
+      "remember": true
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [],
+  "config": {
+    "prefix": "release-"
+  },
+  "config_version": 1,
+  "documentation": "Turn a title into a configurable release label.",
+  "changelog": "Initial SDK v1 release."
+}

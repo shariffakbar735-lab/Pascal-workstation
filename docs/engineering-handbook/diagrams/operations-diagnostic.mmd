@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    User->>Operations: Request ops.inspect
+    Operations->>Store: Read and collect evidence
+    Store->>Operations: Correlate records
+    Operations->>Page: Display platform details

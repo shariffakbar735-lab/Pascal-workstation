@@ -1,0 +1,26 @@
+{
+  "format": "pascal-experiment-1",
+  "name": "Release guide",
+  "version": 1,
+  "definition": {
+    "mode": "Keyword",
+    "filters": {
+      "limit": "5",
+      "path": "release.md"
+    },
+    "cases": [
+      {
+        "query": "cobalt deployment",
+        "facts": [
+          "Cobalt"
+        ],
+        "sources": [
+          "release.md"
+        ],
+        "citations": [
+          "release.md"
+        ]
+      }
+    ]
+  }
+}

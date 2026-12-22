@@ -1,0 +1,34 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "subnet-info",
+  "name": "Subnet calculator",
+  "category": "Network",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Inspect an IPv4 or IPv6 network locally.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "tool.register"
+  ],
+  "tools": [
+    {
+      "id": "calculate",
+      "name": "Calculate subnet",
+      "handler": "lab.subnet"
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Inspect an IPv4 or IPv6 network locally.",
+  "changelog": "Initial SDK v1 release."
+}

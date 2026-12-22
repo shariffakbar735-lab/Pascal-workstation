@@ -1,0 +1,8 @@
+sequenceDiagram
+    autonumber
+    User->>Studio: Save a native workflow
+    Studio->>Adapter: Request studio.durable
+    Adapter->>API: Validate and publish
+    API->>Database: Create a native run
+    Worker->>Database: Run eligible work under a lease
+    Studio->>API: Read timeline and attempts

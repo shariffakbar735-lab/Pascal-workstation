@@ -1,0 +1,8 @@
+sequenceDiagram
+    autonumber
+    User->>Page: Submit a field form
+    Page->>Desktop: Send submit_run
+    Desktop->>Jobs: Schedule an ExecutionRequest
+    Jobs->>Engine: Invoke prepared work
+    Engine->>Jobs: Validate and retain the result
+    Page->>Jobs: Poll run_result

@@ -1,0 +1,8 @@
+sequenceDiagram
+    autonumber
+    User->>Engine: Request files.copy
+    Engine->>Ledger: Issue a pending action
+    Ledger->>Page: Display the review
+    Page->>Reviewer: Inspect and decide
+    Page->>Engine: Resubmit with approval_id
+    Engine->>Filesystem: Recheck and copy

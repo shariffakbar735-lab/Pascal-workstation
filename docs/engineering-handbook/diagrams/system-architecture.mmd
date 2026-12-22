@@ -1,0 +1,24 @@
+flowchart TD
+    GUI[Classic or Modern DOM] -->|POST /api| D[Desktop and local server]
+    CLI[CLI main] --> E[Registry and execution engine]
+    D --> J[Jobs and live results]
+    D --> M[Settings and scope managers]
+    D --> O[Coordinator and Studio]
+    O --> J
+    J --> E
+    E --> P[Authorization and review]
+    E --> L[Run lifecycle]
+    E --> H[Authorized handler]
+    H --> X[OS tools and optional service adapters]
+    H --> A[Knowledge and model clients]
+    H --> W[Remote dispatch]
+    W --> T[Authenticated worker polling]
+    H --> B[Durable HTTP API]
+    B --> PG[External PostgreSQL and workers]
+    M --> S[(Profile SQLite)]
+    O --> S
+    L --> S
+    P --> S
+    H --> S
+    M --> K[OS vault]
+    A --> K

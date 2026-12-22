@@ -1,0 +1,547 @@
+{
+  "format": "pascal.registry/1",
+  "packages": [
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "clean-lines",
+      "name": "Clean lines",
+      "category": "General",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Trim input and remove duplicate lines.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "event.subscribe",
+        "tool.register"
+      ],
+      "tools": [
+        {
+          "id": "clean",
+          "name": "Remove duplicates",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "trim"
+            },
+            {
+              "op": "unique"
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {
+        "enable": "Ready to clean lines.",
+        "execute": "Cleaned a document."
+      },
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Trim input and remove duplicate lines.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "release-label",
+      "name": "Release label",
+      "category": "General",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Turn a title into a configurable release label.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "storage.write",
+        "tool.register"
+      ],
+      "tools": [
+        {
+          "id": "label",
+          "name": "Make label",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "slug"
+            },
+            {
+              "op": "prefix",
+              "setting": "prefix"
+            }
+          ],
+          "remember": true
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [],
+      "config": {
+        "prefix": "release-"
+      },
+      "config_version": 1,
+      "documentation": "Turn a title into a configurable release label.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "list-editor",
+      "name": "List editor",
+      "category": "AI",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Grant the list tool in Agent Manager before assigning work.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "agent.register",
+        "tool.register"
+      ],
+      "tools": [
+        {
+          "id": "sort",
+          "name": "Sort unique lines",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "unique"
+            },
+            {
+              "op": "sort"
+            }
+          ],
+          "agent": true
+        }
+      ],
+      "agents": [
+        {
+          "name": "List editor",
+          "instructions": "Clean duplicate entries and sort the supplied lines.",
+          "tools": [
+            "sort"
+          ]
+        }
+      ],
+      "triggers": [],
+      "events": {},
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Grant the list tool in Agent Manager before assigning work.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "openrouter-adapter",
+      "name": "OpenRouter text adapter",
+      "category": "AI",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Demonstrates an OpenAI-compatible catalog and chat adapter. Supply a separate key in Provider Setup Center.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "api.access",
+        "credential.use",
+        "network.access",
+        "provider.register"
+      ],
+      "tools": [],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Demonstrates an OpenAI-compatible catalog and chat adapter. Supply a separate key in Provider Setup Center.",
+      "changelog": "Initial SDK v1 release.",
+      "provider": {
+        "endpoint": "https://openrouter.ai/api/v1",
+        "models": "/models",
+        "chat": "/chat/completions",
+        "auth": "bearer",
+        "capabilities": [
+          "text"
+        ]
+      }
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "branch-name",
+      "name": "Branch name",
+      "category": "Automation",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Create a feature branch name from Studio input. The hourly timer is optional.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "tool.register",
+        "workflow.register"
+      ],
+      "tools": [
+        {
+          "id": "branch",
+          "name": "Make branch name",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "slug"
+            },
+            {
+              "op": "prefix",
+              "value": "feature/"
+            }
+          ],
+          "node": {
+            "input": {
+              "text": "string"
+            },
+            "output": "string",
+            "execution": "local",
+            "retry": "manual",
+            "idempotent": true,
+            "compatibility": 1,
+            "permissions": [
+              "tool.register",
+              "workflow.register"
+            ]
+          }
+        }
+      ],
+      "agents": [],
+      "triggers": [
+        {
+          "name": "Hourly",
+          "seconds": 3600
+        }
+      ],
+      "events": {},
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Create a feature branch name from Studio input. The hourly timer is optional.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "github-status",
+      "name": "GitHub service status",
+      "category": "General",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Read the public GitHub service status JSON.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "api.access",
+        "network.access",
+        "tool.register"
+      ],
+      "tools": [
+        {
+          "id": "status",
+          "name": "Read GitHub status",
+          "handler": "api.get",
+          "url": "https://www.githubstatus.com/api/v2/status.json"
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Read the public GitHub service status JSON.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "json-normalizer",
+      "name": "JSON normalizer",
+      "category": "Development",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Sort object keys and compact a JSON document.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "tool.register",
+        "ui.contribute"
+      ],
+      "tools": [
+        {
+          "id": "normalize",
+          "name": "Normalize JSON",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "json"
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [
+        {
+          "name": "Normalize JSON",
+          "text": "Paste JSON into the tool to compare payloads.",
+          "tool": "normalize",
+          "workspace": "Development"
+        }
+      ],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Sort object keys and compact a JSON document.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "subnet-info",
+      "name": "Subnet calculator",
+      "category": "Network",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Inspect an IPv4 or IPv6 network locally.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "tool.register"
+      ],
+      "tools": [
+        {
+          "id": "calculate",
+          "name": "Calculate subnet",
+          "handler": "lab.subnet"
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Inspect an IPv4 or IPv6 network locally.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "digest-note",
+      "name": "Digest note",
+      "category": "Security",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Calculate a SHA-256 digest of supplied text.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "tool.register"
+      ],
+      "tools": [
+        {
+          "id": "fingerprint",
+          "name": "Digest text",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "sha256"
+            },
+            {
+              "op": "prefix",
+              "value": "sha256:"
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Calculate a SHA-256 digest of supplied text.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "document-stats",
+      "name": "Document statistics",
+      "category": "Interface",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Count lines of a text document.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "tool.register",
+        "ui.contribute"
+      ],
+      "tools": [
+        {
+          "id": "lines",
+          "name": "Count lines",
+          "handler": "pipeline",
+          "steps": [
+            {
+              "op": "lines"
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [
+        {
+          "name": "Line count",
+          "text": "Count lines without opening a file.",
+          "tool": "lines",
+          "workspace": "Extensions"
+        }
+      ],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Count lines of a text document.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "library-search",
+      "name": "Library search",
+      "category": "General",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Search only the knowledge visible in this scope.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "knowledge.read",
+        "tool.register",
+        "ui.contribute"
+      ],
+      "tools": [
+        {
+          "id": "search",
+          "name": "Search library",
+          "handler": "knowledge.search"
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [
+        {
+          "name": "Library search",
+          "text": "Use an authorized knowledge collection.",
+          "tool": "search",
+          "workspace": "Knowledge"
+        }
+      ],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Search only the knowledge visible in this scope.",
+      "changelog": "Initial SDK v1 release."
+    },
+    {
+      "format": "pascal.plugin/1",
+      "runtime": "pascal.declarative/1",
+      "id": "host-summary",
+      "name": "Host summary",
+      "category": "Infrastructure",
+      "publisher": "PASCAL",
+      "author": "PASCAL",
+      "description": "Inspect the local workstation through the system service.",
+      "license": "MIT",
+      "version": "1.0.0",
+      "pascal": {
+        "min": "1.0.0"
+      },
+      "dependencies": {},
+      "permissions": [
+        "system.read",
+        "tool.register",
+        "ui.contribute"
+      ],
+      "tools": [
+        {
+          "id": "host",
+          "name": "Read system information",
+          "handler": "system.info"
+        }
+      ],
+      "agents": [],
+      "triggers": [],
+      "events": {},
+      "panels": [
+        {
+          "name": "Host summary",
+          "text": "Inspect the current machine.",
+          "tool": "host",
+          "workspace": "Containers"
+        }
+      ],
+      "config": {},
+      "config_version": 1,
+      "documentation": "Inspect the local workstation through the system service.",
+      "changelog": "Initial SDK v1 release."
+    }
+  ]
+}

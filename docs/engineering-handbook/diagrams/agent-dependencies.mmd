@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    Coordinator->>Store: Load the running objective
+    Store->>Coordinator: Compute ready tasks
+    Coordinator->>Pool: Dispatch assignments
+    Pool->>Coordinator: Process completion

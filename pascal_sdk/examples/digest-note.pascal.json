@@ -1,0 +1,43 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "digest-note",
+  "name": "Digest note",
+  "category": "Security",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Calculate a SHA-256 digest of supplied text.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "tool.register"
+  ],
+  "tools": [
+    {
+      "id": "fingerprint",
+      "name": "Digest text",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "sha256"
+        },
+        {
+          "op": "prefix",
+          "value": "sha256:"
+        }
+      ]
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Calculate a SHA-256 digest of supplied text.",
+  "changelog": "Initial SDK v1 release."
+}

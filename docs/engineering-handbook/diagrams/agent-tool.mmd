@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    Coordinator->>Runtime: Open a claimed task
+    Runtime->>Engine: Request a permitted tool
+    Engine->>Runtime: Return observed output
+    Runtime->>Coordinator: Publish task outcome

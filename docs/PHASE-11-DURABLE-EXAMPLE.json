@@ -1,0 +1,24 @@
+{
+  "name": "Durable text processing",
+  "mode": "Durable",
+  "nodes": [
+    {
+      "id": "format",
+      "kind": "text.transform",
+      "args": {
+        "mode": "upper"
+      }
+    },
+    {
+      "id": "report",
+      "kind": "text.concatenate",
+      "args": {
+        "suffix": "!",
+        "source": "format"
+      },
+      "depends": [
+        "format"
+      ]
+    }
+  ]
+}

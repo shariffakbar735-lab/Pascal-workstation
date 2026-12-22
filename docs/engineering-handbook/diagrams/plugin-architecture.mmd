@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    Author->>Workbench: Load a manifest
+    Workbench->>Extensions: Request plugins.change
+    Extensions->>Store: Update installation state
+    Store->>Registry: Resolve a contribution
+    Registry->>Page: Refresh tools and navigation

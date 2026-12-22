@@ -1,0 +1,53 @@
+.infra .infra-fields,
+.infra .infra-args {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  align-items: start;
+  gap: 8px;
+}
+.infra .infra-args {
+  display: contents;
+}
+.infra .infra-code {
+  background: var(--paper);
+  border: 1px inset var(--edge);
+  padding: 8px;
+  max-height: 46vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.45 Consolas,
+    monospace;
+  margin: 4px 0 8px;
+}
+.infra .field,
+.infra .panel {
+  min-width: 0;
+}
+.infra .field .infra-code {
+  max-height: 130px;
+}
+.infra .table-wrap {
+  max-height: 42vh;
+}
+.infra td {
+  overflow-wrap: anywhere;
+}
+.infra details {
+  margin: 7px 0;
+}
+.infra summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.infra [data-infra-result]:not(:empty) {
+  margin-top: 10px;
+}
+.infra [data-live-infra]:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--face);
+  padding: 6px;
+}

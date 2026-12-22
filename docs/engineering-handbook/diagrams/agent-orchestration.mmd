@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    User->>Coordinator: Supply title and optional path
+    Coordinator->>Planner: Suggest a tool plan
+    Planner->>Store: Create the accepted graph
+    User->>Coordinator: Start the saved objective

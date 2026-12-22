@@ -1,0 +1,170 @@
+.st-tabs,
+.st-bar {
+  margin: 0 0 10px;
+}
+.st-bar input {
+  flex: 1;
+  min-width: 140px;
+}
+.st-msg:not(:empty) {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  padding: 8px;
+  margin-bottom: 10px;
+}
+.st-board {
+  display: grid;
+  grid-template-columns: 155px minmax(230px, 1fr) minmax(196px, 25%);
+  border: 1px solid var(--edge);
+  height: clamp(355px, 48vh, 690px);
+  background: var(--face);
+}
+.st-palette,
+.st-props,
+.st-scroll {
+  overflow: auto;
+  min-width: 0;
+}
+.st-palette,
+.st-props {
+  padding: 8px;
+}
+.st-palette b,
+.st-palette button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.st-palette b {
+  color: var(--navy);
+  padding: 6px 0;
+}
+.st-palette button {
+  margin: 2px 0;
+  padding: 5px;
+}
+.st-palette button[draggable],
+.st-node {
+  cursor: grab;
+}
+.st-scroll {
+  background: var(--paper);
+  border: 1px inset var(--edge);
+}
+.st-canvas {
+  position: relative;
+  min-width: 100%;
+  min-height: 100%;
+}
+.st-canvas svg {
+  color: var(--accent);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.st-node {
+  position: absolute;
+  width: 148px;
+  height: 60px;
+  text-align: left;
+  padding: 5px;
+  background: var(--face);
+  font-size: 12px;
+}
+.st-node.chosen {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: var(--wash);
+}
+.st-node b,
+.st-node small {
+  display: block;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-node small {
+  color: var(--ink);
+  margin-top: 6px;
+}
+.st-deps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0 12px;
+}
+.st-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.st-row > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.st-row .actions {
+  margin-top: 0;
+}
+.st-row summary {
+  cursor: pointer;
+  color: var(--navy);
+  margin-top: 6px;
+}
+.st-guide {
+  display: grid;
+  grid-template-columns: minmax(192px, 31%) 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.st-guide nav {
+  max-height: 57vh;
+  overflow: auto;
+}
+.st-guide nav button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 2px 0;
+}
+.st-guide nav h3 {
+  font-size: 13px;
+  color: var(--navy);
+}
+.st-guide li {
+  line-height: 1.55;
+  margin: 8px 0;
+}
+.st-guide h2 {
+  font-size: 16px;
+}
+.heading [data-act="context-help"] {
+  margin-left: auto;
+  white-space: nowrap;
+}
+article[data-page*="Provider"] select,
+article[data-page*="Provider"] input {
+  max-width: 100%;
+}
+@media (max-width: 980px) {
+  .st-board {
+    grid-template-columns: 134px minmax(190px, 1fr);
+    height: auto;
+    grid-template-rows: 360px auto;
+  }
+  .st-props {
+    grid-column: 1/-1;
+  }
+  .st-guide {
+    grid-template-columns: 1fr;
+  }
+  .st-guide nav {
+    max-height: 180px;
+  }
+}

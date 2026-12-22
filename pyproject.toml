@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pascal-workstation"
+version = "1.0.0"
+description = "Local-first technical desktop workstation and command-line toolkit"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+license = {file = "LICENSE"}
+
+[project.scripts]
+pascal = "pascal.cli:main"
+
+[project.gui-scripts]
+pascal-workstation = "pascal.desktop:launch"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["pascal*"]
+
+[tool.setuptools.package-data]
+pascal = ["ui/*","ui/vendor/*","adapters/*.py","adapters/*.cjs"]

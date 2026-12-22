@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    Maintainer->>PyInstaller: Analyze source and assets
+    PyInstaller->>Bundle: Collect GUI and CLI
+    Bundle->>Archive: Assemble the portable ZIP
+    Archive->>Compiler: Check the approved release pin
+    Compiler->>Maintainer: Qualify setup separately

@@ -1,0 +1,8 @@
+sequenceDiagram
+    autonumber
+    Windows->>Launcher: Start the GUI bootloader
+    Launcher->>Desktop: Construct the application
+    Desktop->>Server: Bind a private endpoint
+    Desktop->>WebView: Create a private window
+    WebView->>Server: Read assets and request state
+    Server->>WebView: Render navigation and start screen

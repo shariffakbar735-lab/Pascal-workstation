@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    User->>Workbench: Choose dev.run
+    Workbench->>Policy: Bind the selected project and target
+    Policy->>Runner: Build a checked argument list
+    Runner->>Process: Start and observe the child
+    Process->>Workbench: Return exit data and diagnostics

@@ -1,0 +1,43 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "library-search",
+  "name": "Library search",
+  "category": "General",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Search only the knowledge visible in this scope.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "knowledge.read",
+    "tool.register",
+    "ui.contribute"
+  ],
+  "tools": [
+    {
+      "id": "search",
+      "name": "Search library",
+      "handler": "knowledge.search"
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [
+    {
+      "name": "Library search",
+      "text": "Use an authorized knowledge collection.",
+      "tool": "search",
+      "workspace": "Knowledge"
+    }
+  ],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Search only the knowledge visible in this scope.",
+  "changelog": "Initial SDK v1 release."
+}

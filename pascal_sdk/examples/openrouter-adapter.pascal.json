@@ -1,0 +1,40 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "openrouter-adapter",
+  "name": "OpenRouter text adapter",
+  "category": "AI",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Demonstrates an OpenAI-compatible catalog and chat adapter. Supply a separate key in Provider Setup Center.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "api.access",
+    "credential.use",
+    "network.access",
+    "provider.register"
+  ],
+  "tools": [],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Demonstrates an OpenAI-compatible catalog and chat adapter. Supply a separate key in Provider Setup Center.",
+  "changelog": "Initial SDK v1 release.",
+  "provider": {
+    "endpoint": "https://openrouter.ai/api/v1",
+    "models": "/models",
+    "chat": "/chat/completions",
+    "auth": "bearer",
+    "capabilities": [
+      "text"
+    ]
+  }
+}

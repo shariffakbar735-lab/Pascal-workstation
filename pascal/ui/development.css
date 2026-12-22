@@ -1,0 +1,163 @@
+.dev .dev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0 0 7px;
+}
+.dev .dev-nav {
+  border-block: 1px solid var(--edge);
+  padding: 6px 0;
+  margin-bottom: 10px;
+}
+.dev [data-machine] {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dev .dev-split {
+  display: grid;
+  grid-template-columns: minmax(232px, 26%) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+.dev .dev-split > *,
+.dev .panel,
+.dev form {
+  min-width: 0;
+}
+.dev .panel + .panel,
+.dev [data-job],
+.dev [data-result] {
+  margin-top: 10px;
+}
+.dev .dev-split > .panel {
+  margin-top: 0;
+}
+.dev button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  white-space: normal;
+}
+.dev .dev-bar button,
+.dev .dev-file button {
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.dev .dev-tree {
+  background: var(--paper);
+  border: 1px inset var(--edge);
+  overflow: auto;
+  max-height: 43vh;
+  margin: 8px 0;
+}
+.dev .dev-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 3px;
+}
+.dev .dev-file button:first-child {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  padding: 3px 6px;
+}
+.dev .dev-file button:first-child:hover {
+  color: var(--hi);
+  background: var(--navy);
+}
+.dev .dev-file [data-dev="folder"] {
+  color: var(--navy);
+  font-weight: bold;
+}
+.dev .dev-file small {
+  padding-left: 6px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dev .dev-line {
+  color: var(--muted);
+  margin: 6px 0;
+  font-size: 12px;
+}
+.dev .dev-welcome {
+  padding: 10% 7%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.dev .dev-source {
+  border: 1px inset var(--edge);
+  background: var(--paper);
+  text-align: left;
+}
+.dev .cm-editor {
+  height: clamp(280px, 44vh, 720px);
+  color: var(--ink);
+}
+.dev [data-sql-editor] .cm-editor {
+  height: 200px;
+}
+.dev .cm-scroller {
+  overflow: auto;
+  font-family: Consolas, monospace;
+}
+.dev .cm-gutters,
+.dev .cm-panels {
+  background: var(--face);
+  color: var(--muted);
+}
+.dev .cm-activeLine,
+.dev .cm-activeLineGutter {
+  background: var(--wash);
+}
+.dev .cm-cursor {
+  border-left-color: var(--ink);
+}
+.dev .cm-search input {
+  width: auto;
+  min-width: 0;
+}
+.dev .dev-entry,
+.dev .dev-profiles,
+.dev [data-tool] {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.dev .dev-tool {
+  padding: 6px;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) minmax(0, 28%) auto;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.dev .dev-tool small {
+  grid-column: 2/-1;
+  color: var(--muted);
+}
+.dev .workgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 6px 12px;
+}
+.dev [data-result] .output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dev summary {
+  cursor: pointer;
+  padding-block: 6px;
+}
+@media (max-width: 930px) {
+  .dev .dev-split {
+    grid-template-columns: 1fr;
+  }
+  .dev .dev-tree {
+    max-height: 175px;
+  }
+}

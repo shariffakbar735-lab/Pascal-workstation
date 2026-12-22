@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    User->>Desktop: Send an AI message
+    Desktop->>Assistant: Select a configured model
+    Assistant->>Provider: Submit provider-specific JSON
+    Provider->>Assistant: Parse the reply

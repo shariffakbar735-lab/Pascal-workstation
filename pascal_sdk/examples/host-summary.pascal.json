@@ -1,0 +1,43 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "host-summary",
+  "name": "Host summary",
+  "category": "Infrastructure",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Inspect the local workstation through the system service.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "system.read",
+    "tool.register",
+    "ui.contribute"
+  ],
+  "tools": [
+    {
+      "id": "host",
+      "name": "Read system information",
+      "handler": "system.info"
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [
+    {
+      "name": "Host summary",
+      "text": "Inspect the current machine.",
+      "tool": "host",
+      "workspace": "Containers"
+    }
+  ],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Inspect the local workstation through the system service.",
+  "changelog": "Initial SDK v1 release."
+}

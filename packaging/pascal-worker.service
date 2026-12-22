@@ -1,0 +1,15 @@
+[Unit]
+Description=PASCAL authorized read-only worker
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/PASCAL-Worker
+ExecStart=%h/.local/share/PASCAL-Worker/.venv/bin/python -m pascal.worker run
+Restart=on-failure
+RestartSec=15s
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

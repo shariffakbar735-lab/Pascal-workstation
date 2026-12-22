@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PASCAL Workstation</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="vendor/xterm.css" />
+    <link rel="stylesheet" href="workstation.css" />
+    <link rel="stylesheet" href="development.css" />
+    <script defer src="vendor/editor.js"></script>
+    <script defer src="vendor/xterm.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="interface.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="workspaces.js"></script>
+    <script defer src="projects.js"></script>
+    <script defer src="agents.js"></script>
+    <script defer src="knowledge.js"></script>
+    <script defer src="machines.js"></script>
+    <script defer src="laboratory.js"></script>
+    <script defer src="security.js"></script>
+    <script defer src="development.js"></script>
+    <script defer src="infrastructure.js"></script>
+    <link rel="stylesheet" href="infrastructure.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="extensions.css" />
+    <script defer src="extensions.js"></script>
+    <script defer src="guide.js"></script>
+    <script defer src="providers.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="intelligence.js"></script>
+    <script defer src="overview.js"></script>
+    <link rel="stylesheet" href="interface.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <img src="mark.svg" alt="" /><b>PASCAL</b><span class="title-rule"></span
+      ><span>Technical Workstation</span>
+      <div class="title-stripes"></div>
+      <small>LOCAL SESSION</small>
+    </header>
+    <nav id="menubar" aria-label="Application menus"></nav>
+    <div id="toolbar" class="toolbar"></div>
+    <div class="shell">
+      <aside id="sidebar" aria-label="Workspace explorer">
+        <div class="pane-label">
+          <span>Workspace Explorer</span
+          ><button id="collapseTree" title="Collapse all groups" aria-label="Collapse all groups">
+            −
+          </button>
+        </div>
+        <div id="tree"></div>
+        <div class="sidebar-foot" id="sidebarFoot"></div>
+      </aside>
+      <div
+        class="splitter"
+        id="sideSplit"
+        role="separator"
+        aria-label="Explorer width"
+        aria-orientation="vertical"
+        tabindex="0"
+      ></div>
+      <main>
+        <div id="tabs" role="tablist" aria-label="Open workspaces"></div>
+        <div id="content" tabindex="-1"><p>Starting local execution engine…</p></div>
+        <div
+          id="termSplit"
+          class="term-split"
+          hidden
+          role="separator"
+          tabindex="0"
+          aria-label="Terminal height"
+        ></div>
+        <section id="terminal" hidden aria-label="Integrated terminal">
+          <div class="term-head">
+            <b>Terminal</b><button id="cliMode">PASCAL CLI</button
+            ><button id="nativeMode">Native shell</button
+            ><button id="termClose" class="push" aria-label="Close terminal">×</button>
+          </div>
+          <div id="cliPane">
+            <pre id="termOut"></pre>
+            <form id="commandLine">
+              <label for="command">pascal&gt;</label
+              ><input
+                id="command"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="PASCAL command"
+              />
+            </form>
+          </div>
+          <div id="nativePane" hidden></div>
+        </section>
+      </main>
+    </div>
+    <footer id="status">
+      <span id="statusText" role="status">Starting workstation…</span
+      ><span id="experienceState"></span><span id="statusMode">Local engine</span><span id="footTools"></span><time id="clock"></time>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div id="dialogTitle" class="dialog-title"></div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div id="menu" class="popup" hidden></div>
+  </body>
+</html>

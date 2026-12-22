@@ -1,0 +1,7 @@
+sequenceDiagram
+    autonumber
+    Maintainer->>Builder: Build from release metadata
+    Builder->>Site: Copy artifacts and emit links
+    Site->>Pages: Publish the reviewed tree
+    Visitor->>Pages: Select a Windows package
+    Pages->>Visitor: Receive bytes and verify

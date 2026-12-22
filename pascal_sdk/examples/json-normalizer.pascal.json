@@ -1,0 +1,47 @@
+{
+  "format": "pascal.plugin/1",
+  "runtime": "pascal.declarative/1",
+  "id": "json-normalizer",
+  "name": "JSON normalizer",
+  "category": "Development",
+  "publisher": "PASCAL",
+  "author": "PASCAL",
+  "description": "Sort object keys and compact a JSON document.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "pascal": {
+    "min": "1.0.0"
+  },
+  "dependencies": {},
+  "permissions": [
+    "tool.register",
+    "ui.contribute"
+  ],
+  "tools": [
+    {
+      "id": "normalize",
+      "name": "Normalize JSON",
+      "handler": "pipeline",
+      "steps": [
+        {
+          "op": "json"
+        }
+      ]
+    }
+  ],
+  "agents": [],
+  "triggers": [],
+  "events": {},
+  "panels": [
+    {
+      "name": "Normalize JSON",
+      "text": "Paste JSON into the tool to compare payloads.",
+      "tool": "normalize",
+      "workspace": "Development"
+    }
+  ],
+  "config": {},
+  "config_version": 1,
+  "documentation": "Sort object keys and compact a JSON document.",
+  "changelog": "Initial SDK v1 release."
+}
